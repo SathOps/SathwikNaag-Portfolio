@@ -34,48 +34,11 @@ export default function Resumes({ items, variant }: { items: R[]; variant: 'comi
           ))}
         </div>
       ) : (
-      <div className={`grid gap-5 ${items.length > 2 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2'}`}>
-        {items.map((r, i) => (
-          <motion.div
-            key={r.slug}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.07, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className={
-              comic
-                ? 'comic-panel group overflow-hidden rounded-2xl'
-                : 'group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-[#3b82f6]/60'
-            }
-            style={comic ? { rotate: `${[-1.5, 1.2, -0.8, 1.6][i % 4]}deg` } : undefined}
-          >
-            <button onClick={() => setOpen(r)} className="relative block aspect-[1/1.2] w-full overflow-hidden bg-white" aria-label={`Preview ${r.title} resume`} data-cursor>
-              {r.preview && (
-                <Image src={r.preview} alt={`${r.title} resume, first page`} fill sizes="(max-width:768px) 90vw, 25vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
-              )}
-              <span className={`absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 py-3 text-sm font-semibold opacity-0 transition-opacity group-hover:opacity-100 ${comic ? 'bg-[#ffd23f] font-comic text-lg text-black' : 'bg-[#3b82f6] font-mono text-white'}`}>
-                <Icon name="eye" className="h-4 w-4" /> Preview
-              </span>
-            </button>
-            <div className={`flex items-center justify-between gap-3 p-4 ${comic ? 'border-t-[3px] border-black' : 'border-t border-white/10'}`}>
-              <div className="min-w-0">
-                <div className={comic ? 'font-comic text-2xl leading-none tracking-wide' : 'font-sans text-base font-semibold text-white'}>{r.title}</div>
-                <div className={comic ? 'mt-1 font-grotesk text-xs font-semibold' : 'mt-1 font-mono text-[11px] text-white/50'}>{r.subtitle}</div>
-              </div>
-              {r.file && (
-                <a
-                  href={r.file}
-                  download
-                  aria-label={`Download ${r.title} resume`}
-                  className={comic ? 'comic-btn grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#2e86de] text-white' : 'grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/15 text-white hover:border-[#3b82f6] hover:bg-[#3b82f6]'}
-                >
-                  <Icon name="download" className="h-5 w-5" />
-                </a>
-              )}
-            </div>
-          </motion.div>
-        ))}
-      </div>
+        <div className={`grid gap-6 ${items.length === 1 ? 'mx-auto max-w-3xl' : 'lg:grid-cols-2'}`}>
+          {items.map((r, i) => (
+            <TechCard key={r.slug} r={r} i={i} onOpen={() => setOpen(r)} />
+          ))}
+        </div>
       )}
 
       <AnimatePresence>
@@ -121,6 +84,80 @@ export default function Resumes({ items, variant }: { items: R[]; variant: 'comi
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+/* ---------- tech world: a wide "file" card, page preview on the left, details + actions on the right ---------- */
+function TechCard({ r, i, onOpen }: { r: R; i: number; onOpen: () => void }) {
+  const tags = r.subtitle.split(/\s*[·,+]\s*/).filter(Boolean);
+  const fileName = r.file?.split('/').pop();
+  const num = String(i + 1).padStart(2, '0');
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ delay: i * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.06] via-white/[0.02] to-transparent transition-colors duration-500 hover:border-[#3b82f6]/50"
+    >
+      {/* glow + oversized index, both brighten on hover */}
+      <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#3b82f6]/10 blur-3xl transition-colors duration-500 group-hover:bg-[#3b82f6]/25" />
+      <span aria-hidden className="pointer-events-none absolute -bottom-6 right-4 select-none font-mono text-[7rem] font-bold leading-none text-white/[0.03] transition-colors duration-500 group-hover:text-[#3b82f6]/[0.08] sm:text-[9rem]">
+        {num}
+      </span>
+
+      <div className="relative grid grid-cols-[104px_1fr] gap-5 p-5 sm:grid-cols-[168px_1fr] sm:gap-7 sm:p-7">
+        <button
+          onClick={onOpen}
+          className="relative block aspect-[1/1.294] w-full self-start overflow-hidden rounded-md bg-white shadow-[0_18px_40px_-12px_rgba(59,130,246,.35)] ring-1 ring-white/20 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1 group-hover:-rotate-2"
+          aria-label={`Preview ${r.title} resume`}
+          data-cursor
+        >
+          {r.preview && <Image src={r.preview} alt={`${r.title} resume, first page`} fill sizes="(max-width:640px) 104px, 168px" className="object-cover object-top" />}
+          <span className="absolute inset-0 grid place-items-center bg-[#05060a]/70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <Icon name="eye" className="h-6 w-6 text-white" />
+          </span>
+        </button>
+
+        <div className="flex min-w-0 flex-col">
+          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#7cc4ff]/80">{num} / resume</div>
+          <h3 className="mt-2 font-sans text-xl font-semibold leading-tight text-white sm:text-3xl">{r.title}</h3>
+          {tags.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {tags.map((t) => (
+                <li key={t} className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-white/70 sm:text-[11px]">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          )}
+          {fileName && (
+            <div className="mt-4 hidden truncate font-mono text-[11px] text-white/35 sm:block">
+              <span className="text-[#3b82f6]">$</span> {fileName}
+            </div>
+          )}
+
+          <div className="mt-5 flex flex-wrap gap-2 sm:mt-auto sm:pt-5">
+            <button
+              onClick={onOpen}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3.5 py-2 font-mono text-xs text-white transition-colors hover:border-[#3b82f6] hover:text-[#9fc6ff]"
+            >
+              <Icon name="eye" className="h-4 w-4" /> Preview
+            </button>
+            {r.file && (
+              <a
+                href={r.file}
+                download
+                aria-label={`Download ${r.title} resume`}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#3b82f6] px-3.5 py-2 font-mono text-xs font-semibold text-white transition-colors hover:bg-[#2f6fe0]"
+              >
+                <Icon name="download" className="h-4 w-4" /> Download PDF
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.div>
   );
 }
 
