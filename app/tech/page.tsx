@@ -46,6 +46,7 @@ const ALIAS: Record<string, string> = {
   'Sentence-Transformers': 'huggingface',
   Ollama: 'ollama',
   Gemini: 'googlegemini',
+  'Chrome Extension': 'googlechrome',
   Pydantic: 'pydantic',
   Streamlit: 'streamlit',
   pytest: 'pytest',

@@ -5,7 +5,7 @@ status: live
 featured: true
 team: true
 largePreview: true
-order: 2
+order: 3
 role: UI/UX lead & frontend · Swecha.ai internship
 period: May – Jun 2026
 summary: 'A ground-up overhaul of swecha.org''s presentation layer: static-first Astro with island hydration, an atomic component library in Storybook, offline PWA support and full English / Hindi / Telugu localisation, with a focus on accessibility, responsive layouts and visual hierarchy.'

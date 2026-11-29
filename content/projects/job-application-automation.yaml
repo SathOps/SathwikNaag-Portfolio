@@ -1,0 +1,46 @@
+title: Job Application Automation
+tagline: A human-in-the-loop AI agent for my own job search, with truthful answers and privacy by design.
+category: ai
+status: shipped
+featured: true
+order: 2
+role: Solo build
+period: '2026'
+summary: 'A local app on my Mac that checks 800+ company career sites for roles that fit, scores them with Gemini and prepares each application with the matching resume for my review. It submits on its own only on simple no-login forms where every answer came straight from my profile. Answers come from my real profile, never invented, and it never logs into my accounts or gets around CAPTCHAs. It then reads Gmail (read-only) to track each application from applied to interview, offer or rejection.'
+highlights:
+- 'Agent pipeline: find → match → prepare → review → track, shown on a React dashboard'
+- 'Answers each field from my profile, a learned answer bank and rules first; Gemini only picks options or writes open-ended answers'
+- Private fields are typed in locally and stripped from anything sent to the AI
+- Chrome extension for Lever, Ashby and job boards that fills but never submits
+- Gmail tracking adds applications from the inbox, hides duplicates and counts down to assessment deadlines
+- Generates 8 ATS-friendly resumes from one profile file and scores them against real job descriptions
+metrics:
+- value: 800+
+  label: career sites checked
+- value: '8'
+  label: role-tuned resumes
+- value: '224'
+  label: backend tests
+stack:
+- Python
+- FastAPI
+- SQLAlchemy
+- SQLite
+- Pydantic
+- Gemini
+- Playwright
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- TanStack Query
+- Recharts
+- Chrome Extension
+- Gmail
+- pytest
+liveUrl: null
+repoUrl: https://github.com/SathOps/Job-Application-Automation
+extraLinks: []
+embed: false
+preview: /projects/job-application-automation.webp
+accent: '#3b82f6'
