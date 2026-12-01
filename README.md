@@ -35,7 +35,6 @@ npm run dev      # start the site
 | Open | What |
 |---|---|
 | http://localhost:3000 | the site |
-| http://localhost:3000/keystatic | the admin panel |
 
 Stop the server with `Ctrl + C`.
 
