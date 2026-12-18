@@ -9,7 +9,7 @@ palette:
   ink: '#0f3d47'
   accent: '#1b8aa3'
   accent2: '#0f3d47'
-order: 11
+order: 12
 topLevel: true
 highlight: false
 parents: []

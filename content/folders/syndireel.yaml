@@ -1,0 +1,101 @@
+name: SyndiReel
+kicker: Film community · For cinephiles
+role: Video edits & design
+period: December 2026
+description: 'SyndiReel is a film community for cinephiles. For Avengers: Doomsday we organized a fan show at Prasads Multiplex with Theatre Verse. My edit was featured on the big screen, and I designed the posters and passes.'
+layout: reel
+palette:
+  bg: '#0d0405'
+  ink: '#f5efe4'
+  accent: '#f5efe4'
+  accent2: '#f2b53a'
+order: 8
+topLevel: true
+highlight: false
+parents: []
+previewGroups: 3
+fullSkipsPreview: true
+logo: /work/syndireel/logo.webp
+cover: /work/syndireel/cover.webp
+groups:
+- title: The Doomsday edit for Prasads Multiplex
+  kind: reaction
+  note: Featured on the big screen
+  items:
+  - caption: 'The audience reaction: My edit on the Prasads screen at the fan show our community organized, filmed from the seats.'
+    span: normal
+    show: true
+    image: /work/syndireel/doomsday-crowd.webp
+    video: /work/syndireel/doomsday-crowd.mp4
+  - caption: 'The edit: Twenty seconds made for Prasads Multiplex. The heroes take over its globe pane by pane, then Doom turns it green.'
+    span: normal
+    show: true
+    image: /work/syndireel/doomsday-edit.webp
+    video: /work/syndireel/doomsday-edit.bin
+- title: Avengers Pass
+  kind: passes
+  note: Tap a pass to see the back.
+  items:
+  - caption: 'Variant 1 of 4: Thor and Steve Rogers'
+    span: normal
+    show: true
+    image: /work/syndireel/avengers-pass-1.webp
+    back: /work/syndireel/avengers-back-1.webp
+  - caption: 'Variant 2 of 4: Captain America and Cyclops'
+    span: normal
+    show: true
+    image: /work/syndireel/avengers-pass-2.webp
+    back: /work/syndireel/avengers-back-1.webp
+  - caption: 'Variant 3 of 4: Bucky and Shang-Chi'
+    span: normal
+    show: true
+    image: /work/syndireel/avengers-pass-3.webp
+    back: /work/syndireel/avengers-back-2.webp
+  - caption: 'Variant 4 of 4: Professor X and Reed Richards'
+    span: normal
+    show: true
+    image: /work/syndireel/avengers-pass-4.webp
+    back: /work/syndireel/avengers-back-2.webp
+- title: Doom Pass
+  kind: flip
+  note: Point at a pass, or tap it, to see the back.
+  items:
+  - caption: 'Variant 1, front: Doom kneeling'
+    span: normal
+    show: true
+    image: /work/syndireel/doom-pass-front.webp
+  - caption: 'Variant 1, back: the Avengers A in stained glass'
+    span: normal
+    show: true
+    image: /work/syndireel/doom-pass-ensemble.webp
+  - caption: 'Variant 2, front: behind the mask'
+    span: normal
+    show: true
+    image: /work/syndireel/doom-pass-eye.webp
+  - caption: 'Variant 2, back: Doom on the throne'
+    span: normal
+    show: true
+    image: /work/syndireel/doom-pass-throne.webp
+- title: Dunesday
+  kind: spotlight
+  note: ''
+  items:
+  - caption: 'Two films, one throne: Dune on the left, Doomsday on the right. The title changes typeface where the two films meet.'
+    span: normal
+    show: true
+    image: /work/syndireel/poster-dunesday.webp
+    effect: collide
+- title: One show, two posters
+  kind: spotlight
+  note: 17 December, 9 PM, PCX.
+  items:
+  - caption: 'The quiet one: Doom on his knees in a hall lit by two torches. No faces, just the mask in his hand.'
+    span: normal
+    show: true
+    image: /work/syndireel/poster-special-show.webp
+    effect: flames
+  - caption: 'The loud one: A comic-book ad for the Doom popcorn bucket. Go on, tap it.'
+    span: normal
+    show: true
+    image: /work/syndireel/poster-popcorn-bucket.webp
+    effect: popcorn

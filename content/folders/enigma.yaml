@@ -8,7 +8,7 @@ palette:
   ink: '#2a1c0e'
   accent: '#8a5a2b'
   accent2: '#b8862f'
-order: 8
+order: 9
 topLevel: true
 highlight: false
 parents: []
