@@ -127,6 +127,7 @@ export default config({
             { label: 'Lanyard (ID cards)', value: 'lanyard' },
             { label: 'Masonry (clean)', value: 'masonry' },
             { label: 'Multiverse (UI/UX: neon city, glitch print)', value: 'spiderverse' },
+            { label: 'Reel (cinema hall: velvet curtain, seats)', value: 'reel' },
           ],
           defaultValue: 'masonry',
         }),
@@ -147,6 +148,7 @@ export default config({
         heroShortcut: fields.text({ label: 'Design hero shortcut label (optional)', description: 'Shows a small button to this issue in the Design World hero, e.g. "UI/UX case studies".' }),
         childrenAfter: fields.integer({ label: 'Short preview: show sub-folders after this many groups', description: 'Leave empty to show them after all groups.' }),
         previewGroups: fields.integer({ label: 'How many groups to show in the short preview', description: 'Leave empty for the default (2, or 3 when highlighted).' }),
+        fullSkipsPreview: fields.checkbox({ label: 'Full page: leave out the groups the short preview already shows', defaultValue: false }),
         previewMerge: fields.checkbox({ label: 'Short preview: merge the chosen pieces into one grid', defaultValue: false }),
         previewStyle: fields.select({
           label: 'Merged preview style',
@@ -156,6 +158,7 @@ export default config({
           ],
           defaultValue: 'row',
         }),
+        logo: fields.image({ label: 'Clapperboard logo (Reel theme only, shown instead of the title)', directory: 'public/work', publicPath: '/work/' }),
         cover: fields.image({ label: 'Cover image', directory: 'public/work', publicPath: '/work/' }),
         // ---- UI/UX case-study issues (optional; used by the Multiverse theme) ----
         process: fields.array(
@@ -193,6 +196,10 @@ export default config({
                 { label: 'Poster line (hung on a string of lights)', value: 'line' },
                 { label: 'Process (design → print → in hand, step by step)', value: 'process' },
                 { label: 'Cinema (featured poster + now-showing board)', value: 'cinema' },
+                { label: 'Reaction (the crowd plays first, then the clean edit)', value: 'reaction' },
+                { label: 'Spotlight (big posters; set each piece\'s effect)', value: 'spotlight' },
+                { label: 'Passes (a stack that spreads out on click)', value: 'passes' },
+                { label: 'Flip passes (pairs of front + sideways back)', value: 'flip' },
               ],
               defaultValue: 'grid',
             }),
@@ -210,7 +217,18 @@ export default config({
             items: fields.array(
               fields.object({
                 image: fields.image({ label: 'Image (or video poster)', directory: 'public/work', publicPath: '/work/' }),
-                video: fields.file({ label: 'Video (mp4, optional)', directory: 'public/work', publicPath: '/work/' }),
+                video: fields.file({ label: 'Video (mp4, or a locked .bin; optional)', directory: 'public/work', publicPath: '/work/' }),
+                back: fields.image({ label: 'Passes only: the back (wide, the right way up)', directory: 'public/work', publicPath: '/work/' }),
+                effect: fields.select({
+                  label: 'Spotlight only: movement',
+                  options: [
+                    { label: 'None', value: 'none' },
+                    { label: 'Collide (two halves slam together)', value: 'collide' },
+                    { label: 'Flames (torches flicker)', value: 'flames' },
+                    { label: 'Popcorn (tap to pop)', value: 'popcorn' },
+                  ],
+                  defaultValue: 'none',
+                }),
                 caption: fields.text({ label: 'Caption' }),
                 span: fields.select({
                   label: 'Size',

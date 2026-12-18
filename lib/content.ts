@@ -11,6 +11,10 @@ export type Media = {
   w: number;
   h: number;
   video?: string | null;
+  /** spotlight groups: the poster's movement */
+  effect?: string;
+  /** passes groups: the other side, stored the right way up */
+  back?: Media | null;
   caption: string;
   preview?: boolean;
   previewOnly?: boolean;
@@ -49,8 +53,10 @@ export type Folder = {
   process: { title: string; detail: string }[];
   callout: string;
   caseStudies: CaseStudy[];
+  fullSkipsPreview: boolean;
   previewMerge: boolean;
   previewStyle: string;
+  logo: Media | null;
   cover: Media | null;
   groups: Group[];
   children: Folder[];
@@ -93,6 +99,8 @@ async function loadFolders(): Promise<Folder[]> {
           if (!it.show || !it.image) continue;
           const m = await media(it.image, {
             video: it.video || null,
+            effect: it.effect,
+            ...(it.back ? { back: await media(it.back, { caption: `${it.caption.split(':')[0]}, back` }) } : {}),
             caption: it.caption,
             span: (it.span as Media['span']) || 'normal',
             preview: it.preview !== false,
@@ -132,8 +140,10 @@ async function loadFolders(): Promise<Folder[]> {
           liveUrl: c.liveUrl || null,
           alsoInTech: !!c.alsoInTech,
         })),
+        fullSkipsPreview: !!(entry as any).fullSkipsPreview,
         previewMerge: !!(entry as any).previewMerge,
         previewStyle: (entry as any).previewStyle || 'row',
+        logo: await media(entry.logo),
         cover: await media(entry.cover),
         groups,
         children: [],
