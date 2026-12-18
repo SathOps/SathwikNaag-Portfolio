@@ -22,18 +22,21 @@ try {
   process.exit(1);
 }
 
-export async function wake(page, url, { timeout = 120000 } = {}) {
+export async function wake(page, url, { timeout = 240000 } = {}) {
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
   const btn = page.getByRole('button', { name: /get this app back up/i }).first();
-  if (await btn.isVisible({ timeout: 8000 }).catch(() => false)) {
-    console.log('  asleep → pressing wake button');
-    await btn.click();
-  }
-  // Streamlit renders into [data-testid="stApp"] (inside an iframe on *.streamlit.app)
+  let pressed = false;
+  // The wake button and the app are both drawn by JavaScript after the page loads, and
+  // isVisible() does not wait, so look for both on every pass until one shows up.
   const deadline = Date.now() + timeout;
   while (Date.now() < deadline) {
+    // Streamlit renders into [data-testid="stApp"] (inside an iframe on *.streamlit.app)
     for (const f of page.frames()) {
       if (await f.locator('[data-testid="stApp"], [data-testid="stAppViewContainer"]').count().catch(() => 0)) return true;
+    }
+    if (!pressed && (await btn.isVisible().catch(() => false))) {
+      console.log('  asleep → pressing wake button');
+      pressed = await btn.click({ timeout: 10000 }).then(() => true, () => false);
     }
     await page.waitForTimeout(3000);
   }
