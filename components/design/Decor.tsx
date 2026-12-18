@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import HallSeats from './HallSeats';
 
 /** Per-theme background ornaments. Purely decorative. */
 export default function Decor({ layout, issue, subtle }: { layout: string; issue?: number; subtle?: boolean }) {
@@ -56,6 +57,12 @@ export default function Decor({ layout, issue, subtle }: { layout: string; issue
           {issue !== undefined && (
             <div className="sv-misprint absolute right-4 top-4 font-comic text-[18vw] leading-none text-white/[0.06] sm:text-[12vw]">#{String(issue).padStart(2, '0')}</div>
           )}
+        </>
+      )}
+      {layout === 'reel' && (
+        <>
+          <div className="hall-lights absolute inset-0" />
+          <HallSeats />
         </>
       )}
       {layout === 'comic' && (

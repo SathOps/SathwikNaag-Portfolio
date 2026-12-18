@@ -5,6 +5,8 @@ import GroupView from '@/components/groups/GroupView';
 import Decor from './Decor';
 import Reveal from '@/components/ui/Reveal';
 import UXIssue from './UXIssue';
+import ClapLogo from './ClapLogo';
+import HallCurtain from './HallCurtain';
 
 type G = Folder['groups'][number];
 
@@ -23,8 +25,9 @@ function previewGroups(f: Folder): G[] {
   return gs.slice(0, n);
 }
 function fullGroups(f: Folder): G[] {
+  const shown = f.fullSkipsPreview ? previewGroups(f).map((g) => g.title) : [];
   return f.groups
-    .filter((g) => g.showIn !== 'preview')
+    .filter((g) => g.showIn !== 'preview' && !shown.includes(g.title))
     .map((g) => ({ ...g, items: g.items.filter((m) => !m.previewOnly) }))
     .filter((g) => g.items.length > 0);
 }
@@ -47,6 +50,7 @@ function vars(f: Folder): React.CSSProperties {
 const GOOGLE = ['#4285F4', '#EA4335', '#FBBC05', '#4285F4', '#34A853', '#EA4335'];
 /** In the Google theme, the word "Google" in a folder name is set in Google's letter colours. */
 function Title({ f }: { f: Folder }) {
+  if (f.layout === 'reel' && f.logo) return <ClapLogo logo={f.logo} name={f.name} />;
   if (f.layout !== 'google') return <>{f.name}</>;
   return (
     <>
@@ -70,6 +74,7 @@ function Title({ f }: { f: Folder }) {
 function Header({ f, issue, size = 'lg', main = false }: { f: Folder; issue?: number; size?: 'lg' | 'sm'; main?: boolean }) {
   const H = main ? 'h1' : 'h2';
   const big = size === 'lg';
+  const count = main && f.fullSkipsPreview ? fullGroups(f).reduce((n, g) => n + g.items.length, 0) : f.count;
   return (
     <header className={`relative ${big ? 'mb-10 sm:mb-14' : 'mb-6'}`}>
       <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] opacity-80 sm:text-xs">
@@ -88,7 +93,7 @@ function Header({ f, issue, size = 'lg', main = false }: { f: Folder; issue?: nu
         <div className="flex flex-wrap content-start gap-2 lg:justify-end">
           {f.role && <span className="f-chip rounded-full px-3 py-1.5 text-sm">{f.role}</span>}
           {f.period && <span className="f-chip rounded-full px-3 py-1.5 text-sm">{f.period}</span>}
-          <span className="f-chip rounded-full px-3 py-1.5 text-sm">{f.caseStudies.length && !f.count ? `${f.caseStudies.length} case studies` : `${f.count} pieces`}</span>
+          <span className="f-chip rounded-full px-3 py-1.5 text-sm">{f.caseStudies.length && !f.count ? `${f.caseStudies.length} case studies` : `${count} pieces`}</span>
         </div>
       </div>
     </header>
@@ -101,7 +106,7 @@ function GroupBlock({ g, f, compact, single, className = 'mb-12 last:mb-0 sm:mb-
       <div className="mb-5 flex items-baseline justify-between gap-4 border-b pb-3" style={{ borderColor: 'color-mix(in oklab, var(--ink) 18%, transparent)' }}>
         <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{g.title}</h3>
         <div className="flex items-center gap-3">
-          {g.note && <p className="hidden max-w-md text-right text-sm opacity-70 md:block">{g.note}</p>}
+          {g.note && <p className={g.kind === 'passes' ? 'f-hint' : 'hidden max-w-md text-right text-sm opacity-70 md:block'}>{g.note}</p>}
           {g.file && (
             <a href={g.file} target="_blank" rel="noreferrer" className="f-chip shrink-0 rounded-full px-3 py-1 text-xs font-semibold hover:opacity-80">
               PDF ↓
@@ -168,17 +173,29 @@ function ChildCard({ f }: { f: Folder }) {
 
 export default function FolderSection({ f, issue, mode = 'inline' }: { f: Folder; issue?: number; mode?: 'inline' | 'full' }) {
   const full = mode === 'full';
-  const groups = full ? fullGroups(f) : previewGroups(f);
-  const hidden = Math.max(0, fullGroups(f).length - (f.previewMerge ? 0 : groups.length));
+  const all = full ? fullGroups(f) : previewGroups(f);
+  const hidden = Math.max(0, fullGroups(f).length - (f.previewMerge || f.fullSkipsPreview ? 0 : all.length));
+  // the cinema theme opens on its film: header and video share the first screen
+  const opener = f.layout === 'reel' && all[0]?.kind === 'reaction' ? all[0] : null;
+  const groups = opener ? all.slice(1) : all;
   const expandChildren = full || f.groups.length === 0 || f.highlight;
   const kids = full ? f.fullChildren : f.children;
   return (
     <section id={f.slug} className="folder overflow-hidden" data-layout={f.layout} style={vars(f)}>
       <Decor layout={f.layout} issue={issue} />
       <div className="relative mx-auto max-w-[1400px] px-4 py-20 sm:px-8 sm:py-28 lg:px-12">
-        <Reveal>
-          <Header f={f} issue={issue} main={full} />
-        </Reveal>
+        {opener ? (
+          <div className="reel-open">
+            <Reveal>
+              <Header f={f} issue={issue} main={full} />
+            </Reveal>
+            <GroupBlock g={opener} f={f} className="" />
+          </div>
+        ) : (
+          <Reveal className={f.layout === 'reel' ? 'reel-head' : undefined}>
+            <Header f={f} issue={issue} main={full} />
+          </Reveal>
+        )}
 
         {(() => {
           const list = full ? pairUp(groups) : groups;
@@ -235,6 +252,7 @@ export default function FolderSection({ f, issue, mode = 'inline' }: { f: Folder
           </div>
         )}
       </div>
+      {f.layout === 'reel' && <HallCurtain />}
     </section>
   );
 }
