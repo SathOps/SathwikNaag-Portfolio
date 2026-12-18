@@ -4,6 +4,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { Group, Media } from '@/lib/content';
 import Piece from './Piece';
+import Reaction from './Reaction';
+import Spotlight from './Spotlight';
+import { FlipPasses, PassStack } from './Passes';
 import { useLightbox } from './Lightbox';
 import { Icon } from '@/components/ui/Icons';
 
@@ -17,6 +20,14 @@ export default function GroupView({ g, layout, compact = false, single = false }
       return <Process items={g.items} />;
     case 'cinema':
       return <Cinema items={g.items} />;
+    case 'reaction':
+      return <Reaction items={g.items} />;
+    case 'spotlight':
+      return <Spotlight items={g.items} />;
+    case 'passes':
+      return <PassStack items={g.items} />;
+    case 'flip':
+      return <FlipPasses items={g.items} />;
     case 'carousel':
       return <Carousel items={g.items} layout={layout} />;
     case 'marquee':
