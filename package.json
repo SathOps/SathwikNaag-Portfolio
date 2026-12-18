@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "add-brand": "node scripts/add-brand.mjs",
+    "lock-video": "node scripts/lock-video.mjs",
     "optimize": "node scripts/optimize-images.mjs",
     "snap-sites": "node scripts/snap-sites.mjs",
     "add-pdf": "node scripts/add-pdf.mjs",
