@@ -72,6 +72,10 @@ components/
   design/Decor.tsx        per-layout background ornaments
   design/Extras.tsx       issue index, experience, stats, contact, footer
   groups/GroupView.tsx    grid(masonry) · row · line · carousel · flipbook · marquee · compare · stack · process · cinema · phone-frame videos
+  groups/Reaction.tsx     crowd video autoplays after the curtain, pop-up leads to the edit; `.bin` videos are unscrambled in memory (lib/scramble.mjs, scripts/lock-video.mjs)
+  groups/Spotlight.tsx    big posters with one movement each (collide / flames / popcorn)
+  groups/Passes.tsx       PassStack (click to spread, tap to turn) and FlipPasses (front + sideways back, turns on hover or tap)
+  design/ClapLogo.tsx, HallCurtain.tsx   'reel' theme (SyndiReel): clapperboard logo as the title, velvet curtain; HallSeats.tsx + hallScene.ts draw the 3D auditorium rows at the foot (three.js, loaded when near). If the first group is a Reaction, header + video fill the first screen (.reel-open)
   groups/Piece.tsx        one image/video tile → lightbox
   tech/Projects.tsx       featured projects, live iframe previews, filterable cards, full-screen viewer
   tech/TechSections.tsx   stack marquee + bento, timeline, highlights, terminal contact

@@ -149,6 +149,10 @@ Best photo: front-facing, shoulders visible, plain background, even light. The b
 | Poster line | pieces pegged to a sagging string of festival lights; a *Tall* piece hangs in the middle (Pramana's preview). |
 | Process | design → print → in hand. Write captions as `Step: detail` (e.g. `Print file: back artwork`); pieces with the same step name sit together in one numbered step. |
 | Cinema | a big featured poster plus a lit "Now showing" board of ticket stubs; hover a ticket to switch the poster. Captions as `Title: subtitle`. |
+| Reaction | two videos: the crowd first, then the clean edit. First piece = the crowd (starts by itself when the curtain opens), second = the edit (offered in a pop-up). Captions as `Title: subtitle`. Store the edit locked: `npm run lock-video -- edit.mp4 public/work/<folder>/<name>.bin`, and never add the plain mp4 (this repo is public). |
+| Spotlight | big posters with one movement each (*effect*): collide, flames or popcorn. The flame and popcorn positions are tuned to the SyndiReel posters (`Spotlight.tsx`, `globals.css`). |
+| Passes | tall passes in a stack; a click spreads them side by side, then each turns over on a tap to its *back* image (wide, the right way up). |
+| Flip passes | two-sided cards as front, back, front, back… with the backs printed sideways. |
 
 Vertical videos are shown in phone frames automatically. Two flipbooks in a row are shown side by side on the full folder page.
 

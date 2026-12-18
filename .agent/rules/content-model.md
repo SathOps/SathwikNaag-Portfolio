@@ -22,10 +22,10 @@ All content is YAML in `content/`, edited by the Keystatic admin (`/keystatic`) 
 - File name (without `.yaml`) = slug = URL id. Use lowercase-kebab-case.
 - Paths are public paths starting with `/` (`/work/pramana/cover.webp`), and the file must exist under `public/`.
 - `span`: normal | wide | tall | big. A first item that's `tall`/`big` becomes the hero of a grid.
-- `kind`: grid | carousel | flipbook | marquee | compare (last item = final) | stack | row | line (poster line) | process (captions `Step: detail`) | cinema (captions `Title: subtitle`).
-- `showIn` (group): both | preview | full. `previewGroups` (folder): how many groups the short preview shows. `previewMerge: true`: preview = one row (or `previewStyle: line`) of all `preview` pieces. Item `previewOnly: true`: shown in the short preview only. `childrenAfter: N` (folder): in the short preview, sub-folders appear after N groups.
+- `kind`: grid | carousel | flipbook | marquee | compare (last item = final) | stack | row | line (poster line) | process (captions `Step: detail`) | cinema (captions `Title: subtitle`) | reaction (item 1 = the crowd, item 2 = the edit, ideally a locked `.bin` from `npm run lock-video`) | spotlight (posters; per-item `effect`: none | collide | flames | popcorn) | passes (per-item `back`: the other side, wide) | flip (items in pairs: front, sideways back).
+- `showIn` (group): both | preview | full. `previewGroups` (folder): how many groups the short preview shows. `fullSkipsPreview: true` (folder): the full page leaves those groups out. `previewMerge: true`: preview = one row (or `previewStyle: line`) of all `preview` pieces. Item `previewOnly: true`: shown in the short preview only. `childrenAfter: N` (folder): in the short preview, sub-folders appear after N groups.
 - `fullParents: [slug]`: repeat this sub-folder on those folders' full pages only (not in their short previews).
-- `layout`: comic | newspaper | google | festival | sports | wedding | rack | cinema | lanyard | masonry | spiderverse.
+- `layout`: comic | newspaper | google | festival | sports | wedding | rack | cinema | lanyard | masonry | spiderverse | reel.
 - UI/UX issue fields (folder, optional): `process[] {title, detail}`, `callout`, `caseStudies[] {title, role, period, challenge, design[], build, tools[], liveUrl, alsoInTech}`. Rendered by `components/design/UXIssue.tsx`. Keep case studies consistent with `content/projects/*.yaml` (same names, roles, dates).
 - Sub-folder: `topLevel: false` + `parents: [parent-slug, …]` (can have several parents).
 - `show: false` hides a piece without deleting it.
