@@ -1,5 +1,9 @@
 # Sathwik Naag · Two Worlds, One Mind
 
+**[Visit the site: sathwiknaag.in](https://www.sathwiknaag.in/)**
+
+[![Home page split in half: a comic-style Design world on the left and a dark Tech world on the right](docs/images/home.jpg)](https://www.sathwiknaag.in/)
+
 Two worlds, one site. Nothing is hard-coded: every project, design, resume, job and line of hero text comes from editable files in `content/`.
 
 - **`/`**: home. The screen is split **exactly in half**: Design world on the left (comic), Tech world on the right (black/blue). Your name is split right after the "I" (SATHWI | K NAAG), same size on both sides. A **pencil-sketch portrait of you**, cut out like paper, floats over both worlds with a glowing halo, slow orbit rings and a cast shadow behind it for depth (warm on the design side, blue on the tech side). It sways with your cursor and blinks. Each side has its own tagline and description, and floating icons for your interests.
