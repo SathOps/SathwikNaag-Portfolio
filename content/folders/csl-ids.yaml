@@ -1,0 +1,51 @@
+name: Campus Student Leader IDs
+kicker: GITAM Sports · CSL team
+description: Black and gold two-sided cards for the four Campus Student Leaders of Sports, with a matching lanyard.
+layout: lanyard
+palette:
+  bg: '#0d0d0e'
+  ink: '#f4ecd8'
+  accent: '#cc962c'
+  accent2: '#e3b04b'
+order: 0
+topLevel: false
+highlight: false
+parents:
+- id-cards
+cover: /work/csl-ids/cover.webp
+groups:
+- title: Cards & lanyard
+  kind: stack
+  note: Tap a card to turn it over.
+  items:
+  - caption: CSL · OBE
+    span: normal
+    show: true
+    image: /work/csl-ids/obe-back.webp
+    back: /work/csl-ids/obe.webp
+    preview: false
+  - caption: CSL · OMC
+    span: normal
+    show: true
+    image: /work/csl-ids/omc-back.webp
+    back: /work/csl-ids/omc.webp
+    preview: false
+  - caption: CSL · OFD
+    span: normal
+    show: true
+    image: /work/csl-ids/ofd-back.webp
+    back: /work/csl-ids/ofd.webp
+    preview: false
+  - caption: 'CSL · ODM: me'
+    span: normal
+    show: true
+    image: /work/csl-ids/odm.webp
+    back: /work/csl-ids/odm-back.webp
+    preview: true
+  - caption: The lanyard
+    span: normal
+    show: true
+    image: /work/csl-ids/lanyard.webp
+    preview: true
+fullParents:
+- gitam-sports
