@@ -218,7 +218,7 @@ export default config({
               fields.object({
                 image: fields.image({ label: 'Image (or video poster)', directory: 'public/work', publicPath: '/work/' }),
                 video: fields.file({ label: 'Video (mp4, or a locked .bin; optional)', directory: 'public/work', publicPath: '/work/' }),
-                back: fields.image({ label: 'Passes only: the back (wide, the right way up)', directory: 'public/work', publicPath: '/work/' }),
+                back: fields.image({ label: 'Passes and Stack only: the back (the right way up)', directory: 'public/work', publicPath: '/work/' }),
                 effect: fields.select({
                   label: 'Spotlight only: movement',
                   options: [

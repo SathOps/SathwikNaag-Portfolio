@@ -351,6 +351,16 @@ video {
   box-shadow: 0 25px 50px -20px rgb(0 0 0 / 0.7);
 }
 
+/* the real lanyard artwork: hanging behind each card, and once in full as a ribbon */
+.strap { position: absolute; left: 50%; bottom: calc(100% + 6px); width: 340px; height: 24px; background: 24% 50% / auto 100%; transform-origin: 0 100%; transform: translate(12px, 0) rotate(-90deg); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 0 18px rgb(0 0 0 / 0.6); }
+.strap-run { overflow: hidden; margin-top: 28px; margin-inline: calc(var(--strap-bleed, 20px) * -1); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1); }
+.strap-run span { display: block; flex: none; height: clamp(40px, 4.4vw, 58px); background-size: 100% 100%; }
+@media (min-width: 640px) { .strap-run { --strap-bleed: 40px; } }
+/* two-sided ID cards twist on the strap */
+.turn { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.9s var(--ease-out); }
+.turn img { backface-visibility: hidden; }
+.turn-back, .turn[data-on] { transform: rotateY(180deg); }
+
 /* masonry */
 .folder[data-layout='masonry'] .f-title {
   font-family: var(--font-grotesk);

@@ -19,6 +19,7 @@ for (const f of roots.flatMap(walk)) {
   const inputBuffer = fs.readFileSync(f);
   const size = inputBuffer.length;
   const meta = await sharp(inputBuffer).metadata();
+  if ((meta.width ?? 0) / (meta.height || 1) > 12) continue; // lanyard strips: 1600px wide would leave them unreadably thin
   if ((meta.width ?? 0) <= 1600 && (meta.height ?? 0) <= 1600 && size < 700_000) continue;
   let pipe = sharp(inputBuffer).rotate().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true });
   const ext = path.extname(f).toLowerCase();

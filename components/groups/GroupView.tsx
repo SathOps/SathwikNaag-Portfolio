@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { Group, Media } from '@/lib/content';
 import Piece from './Piece';
 import Reaction from './Reaction';
@@ -376,51 +376,91 @@ function Compare({ items }: { items: Media[] }) {
   );
 }
 
-/* ---------------- stack (fanned cards / lanyards) ---------------- */
-function Stack({ items, layout }: { items: Media[]; layout: string }) {
+/* ---------------- stack (fanned cards / lanyards) ----------------
+   A very long, thin image in the group is the lanyard artwork: it becomes the straps and runs as a ribbon below.
+   A card with a `back` turns over on a click; the others open full size. */
+function Stack({ items: all, layout }: { items: Media[]; layout: string }) {
   const { open } = useLightbox();
+  const calm = useReducedMotion();
   const [hover, setHover] = useState(false);
+  const [reach, setReach] = useState(62);
+  const [turned, setTurned] = useState<number | null>(null);
+  const strap = all.find((m) => m.w / m.h > 12);
+  const items = all.filter((m) => m !== strap);
   const lanyard = layout === 'lanyard';
   const n = items.length;
   const cardH = lanyard ? 'clamp(220px, 34vw, 380px)' : 'clamp(240px, 36vw, 420px)';
-  return (
+  const fan = (
     <div
       className={`relative flex items-center justify-center ${lanyard ? 'h-[clamp(380px,52vw,620px)] overflow-hidden pt-16' : 'h-[clamp(320px,48vw,560px)]'}`}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
+      onMouseEnter={(e) => {
+        // spread as far as the screen allows, so the outer cards are never cut off on a phone
+        const card = e.currentTarget.querySelector('button')?.offsetWidth || 1;
+        setReach(Math.min(62, ((e.currentTarget.clientWidth - card - 24) / Math.max(1, n - 1) / card) * 100));
+        setHover(true);
+      }}
+      onMouseLeave={() => {
+        // back to rest: every card on its first side, the last one in front
+        setHover(false);
+        setTurned(null);
+      }}
     >
       {items.map((m, i) => {
         const mid = (n - 1) / 2;
         const off = i - mid;
-        const spread = hover ? 1 : 0.42;
+        const spread = hover ? reach : 26;
         return (
           <motion.button
             key={m.src}
-            onClick={() => open(items, i)}
+            onClick={() => (m.back ? setTurned(turned === i ? null : i) : open(items, i))}
             className="absolute origin-top"
-            style={{ height: cardH, aspectRatio: `${m.w} / ${m.h}`, zIndex: 10 + i }}
+            style={{ height: cardH, aspectRatio: `${m.w} / ${m.h}`, zIndex: turned === i ? 40 : 10 + i }}
             animate={{
-              x: `${off * 62 * spread}%`,
-              rotate: off * (hover ? 4 : 7),
+              x: `${off * spread}%`,
+              rotate: turned === i ? 0 : off * (hover ? (reach < 62 ? 2 : 4) : 7),
               y: hover ? Math.abs(off) * 10 : Math.abs(off) * 14,
             }}
             whileHover={{ y: -18, rotate: 0, zIndex: 50, scale: 1.04 }}
             transition={{ type: 'spring', stiffness: 160, damping: 18 }}
             data-cursor
-            aria-label={m.caption || `Open card ${i + 1}`}
+            aria-label={m.back ? `${m.caption}. Turn the card over` : m.caption || `Open card ${i + 1}`}
+            aria-pressed={m.back ? turned === i : undefined}
           >
-            {lanyard && (
+            {lanyard && strap && <span className="strap" style={{ backgroundImage: `url("${strap.src}")` }} />}
+            {lanyard && !strap && (
               <span className="absolute -top-[300px] left-1/2 h-[300px] w-3 -translate-x-1/2 bg-[var(--accent)]/80" style={{ boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.2)' }} />
             )}
             {lanyard && <span className="absolute -top-3 left-1/2 z-10 h-6 w-9 -translate-x-1/2 rounded-md border-2 border-white/60 bg-zinc-300 shadow" />}
-            <span className="f-piece relative block h-full w-full overflow-hidden">
-              <Image src={m.src} alt={m.caption || ''} fill sizes="30vw" className="object-cover" />
-            </span>
-            {m.caption && <span className="absolute -bottom-7 left-0 right-0 truncate text-center text-xs opacity-70">{m.caption}</span>}
+            {m.back ? (
+              // eager: browsers may never lazy-load a card that sits behind another
+              <span className="turn" data-on={turned === i || undefined} style={calm ? { transition: 'none' } : undefined}>
+                <Image src={m.src} alt={m.caption || ''} fill loading="eager" sizes="(max-width: 768px) 45vw, 300px" className="f-piece object-cover" />
+                <Image src={m.back.src} alt="" fill loading="eager" sizes="(max-width: 768px) 45vw, 300px" className="f-piece turn-back object-cover" />
+              </span>
+            ) : (
+              <span className="f-piece relative block h-full w-full overflow-hidden">
+                <Image src={m.src} alt={m.caption || ''} fill sizes="30vw" className="object-cover" />
+              </span>
+            )}
+            {m.caption && <span className="absolute -bottom-7 left-0 right-0 truncate text-center text-xs transition-opacity duration-300" style={{ opacity: hover || turned === i || (turned === null && i === n - 1) ? 0.7 : 0 }}>{m.caption}</span>}
           </motion.button>
         );
       })}
     </div>
+  );
+  if (!strap) return fan;
+  return (
+    <>
+      {fan}
+      <div className="marquee strap-run" role="img" aria-label={strap.caption || 'Lanyard artwork'}>
+        <div className="marquee-track flex w-max" style={{ ['--dur' as any]: '60s' }}>
+          {[0, 1].map((k) => (
+            <span key={k} style={{ aspectRatio: `${strap.w} / ${strap.h}`, backgroundImage: `url("${strap.src}")` }} />
+          ))}
+        </div>
+      </div>
+      {strap.caption && <p className="mt-3 text-center text-sm opacity-75">{strap.caption}</p>}
+    </>
   );
 }
 

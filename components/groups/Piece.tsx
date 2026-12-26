@@ -75,7 +75,7 @@ export default function Piece({
           />
         )}
         {m.video && (
-          <span className="absolute left-2 top-2 rounded-full bg-black/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">motion</span>
+          <span className="absolute bottom-2 left-2 rounded-full bg-black/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">motion</span>
         )}
       </button>
       {caption && m.caption && (
