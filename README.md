@@ -135,7 +135,7 @@ Best photo: front-facing, shoulders visible, plain background, even light. The b
 
 ## 6. Design folder options
 
-**Themes (layout):** `comic` · `newspaper` · `google` · `festival` · `sports` · `wedding` · `rack` (merch) · `cinema` · `lanyard` (ID cards) · `masonry` (clean) · `spiderverse` (UI/UX: neon city, misprint titles)
+**Themes (layout):** `comic` · `newspaper` · `google` · `festival` · `sports` · `wedding` · `rack` (merch) · `cinema` · `lanyard` (ID cards) · `masonry` (clean) · `gallery` (dark wall with a light on each framed piece, *Bonus Pages*) · `spiderverse` (UI/UX: neon city, misprint titles)
 
 **UI/UX case-study issue:** a folder can also have *How I work* steps (`process`), a callout note (`callout`) and *UI/UX case studies* (`caseStudies`: project, role, challenge, design moves, how it was built, tools, live link, "also in Tech World"). The UI/UX Design issue uses these, so you edit it like any other folder.
 
@@ -156,6 +156,8 @@ Best photo: front-facing, shoulders visible, plain background, even light. The b
 | Reaction | two videos: the crowd first, then the clean edit. First piece = the crowd (starts by itself when the curtain opens), second = the edit (offered in a pop-up). Captions as `Title: subtitle`. Store the edit locked: `npm run lock-video -- edit.mp4 public/work/<folder>/<name>.bin`, and never add the plain mp4 (this repo is public). |
 | Spotlight | big posters with one movement each (*effect*): collide, flames or popcorn. The flame and popcorn positions are tuned to the SyndiReel posters (`Spotlight.tsx`, `globals.css`). |
 | Passes | tall passes in a stack; a click spreads them side by side, then each turns over on a tap to its *back* image (wide, the right way up). |
+| Panorama | carousels drawn as one continuous artwork (Before 2026 ends: the pink thread runs through the slides). The slides join edge to edge in one long print; swipe, drag or use the arrows. |
+| Slides in place | carousels whose slides share one frame (Men's Day: the tie loosens on every slide). A tap or swipe changes the slide in place. |
 | Flip passes | two-sided cards as front, back, front, back… with the backs printed sideways. |
 
 Vertical videos are shown in phone frames automatically. Two flipbooks in a row are shown side by side on the full folder page.
@@ -171,6 +173,7 @@ Vertical videos are shown in phone frames automatically. Two flipbooks in a row 
 | Folder → *Short preview: show sub-folders after this many groups* (`childrenAfter`) | e.g. `1` puts GITAM Sports' Official Kit right after Headliners |
 | Folder → *Merged preview style* (`previewStyle`) | `row` or `line` (poster line) for the merged preview |
 | Item → *Only in the short preview* (`previewOnly`) | a piece repeated in the preview from another group (e.g. the SIP slide in GITAM Sports' Headliners) that the full page shouldn't show twice |
+| Folder → *Unnumbered strip after the last issue* (`extra`) | for one-off work: a small strip on /design with one tile per group and no issue number (*Bonus Pages*). Set `topLevel: false` too |
 | Folder → *Also show on the FULL page of these folders* (`fullParents`) | repeats a sub-folder on other folders' full pages only, e.g. Pramana IDs inside the full Pramana folder |
 
 ## 7. Deploying

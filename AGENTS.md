@@ -44,7 +44,7 @@ Topic rules live in `.agent/rules/`.
 1. **Content is data, not code.** Never hard-code projects, folders, resumes, experience, skills or bio text in components. Add/edit YAML in `content/` (or use the scripts / admin). Components read everything through `lib/content.ts`.
 2. **Schema lives in `keystatic.config.ts`.** To add a new field: add it there → read it in `lib/content.ts` (types flow from the reader) → render it in a component → add a value in the YAML files that need it.
 3. **Images go in `public/`** and are referenced by absolute public path (`/work/<folder>/<file>.webp`). Prefer WebP ≤1600 px, ≤700 KB. Videos: H.264 MP4, muted-friendly, ≤10 MB, plus a poster image.
-4. **Privacy:** ID cards have emails/phone/roll numbers blurred and team notes have letter text blurred: never replace those with unblurred originals. Wedding invites are shown unblurred (approved). Slides showing other people's faces have `preview: false`, so the short preview on /design never shows them; they still appear on the full folder page `/design/<slug>`.
+4. **Privacy:** ID cards have emails/phone/roll numbers blurred and team notes have letter text blurred: never replace those with unblurred originals. Wedding invites are shown unblurred (approved). The Communitie carousel in *Bonus Pages* is shown in full on /design (approved). Slides showing other people's faces have `preview: false`, so the short preview on /design never shows them; they still appear on the full folder page `/design/<slug>`.
 5. **Keep both worlds visually separate:** Design = comic fonts (`font-comic` Bangers, `font-grotesk`), bold borders, halftones, pop colours. Tech = `font-sans` Geist / `font-mono`, `#05060a` background, `#3b82f6` accent, thin borders. Don't mix them.
 6. **Don't move the hero split off-centre.** Halves are `w-1/2`, and the name is split right after its middle letter (logic at the top of `SplitHero.tsx`). The portrait stays whole; only its halo changes colour at the seam.
 7. After changes run `npm run build`. It must pass type-checking.
@@ -68,6 +68,7 @@ components/
   hero/Floaters.tsx       icon-only floating interests (from profile.interests)
   design/DesignHero.tsx   Design world hero: title, rotating roles, stats + a shuffling deck of folder covers (design/CoverDeck.tsx, real ratios, never cropped) and a ticker
   design/FolderSection.tsx  renders one design folder (header, groups, sub-folders)
+  design/ExtraStrip.tsx   small unnumbered strip after the last issue (folders with `extra: true`, e.g. Bonus Pages)
   design/UXIssue.tsx      UI/UX issue: process steps, design ⇄ code callout, case-study panels (folder fields process/callout/caseStudies)
   design/Decor.tsx        per-layout background ornaments
   design/Extras.tsx       issue index, experience, stats, contact, footer
@@ -76,6 +77,8 @@ components/
   groups/Spotlight.tsx    big posters with one movement each (collide / flames / popcorn)
   groups/Passes.tsx       PassStack (click to spread, tap to turn) and FlipPasses (front + sideways back, turns on hover or tap)
   design/ClapLogo.tsx, HallCurtain.tsx   'reel' theme (SyndiReel): clapperboard logo as the title, velvet curtain; HallSeats.tsx + hallScene.ts draw the 3D auditorium rows at the foot (three.js, loaded when near). If the first group is a Reaction, header + video fill the first screen (.reel-open)
+  groups/Panorama.tsx     carousel drawn as one artwork, slides joined edge to edge
+  groups/Swap.tsx         slides that change in place on a tap or swipe
   groups/Piece.tsx        one image/video tile → lightbox
   tech/Projects.tsx       featured projects, live iframe previews, filterable cards, full-screen viewer
   tech/TechSections.tsx   stack marquee + bento, timeline, highlights, terminal contact
