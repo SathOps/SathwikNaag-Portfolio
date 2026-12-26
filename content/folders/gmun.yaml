@@ -9,7 +9,7 @@ palette:
   ink: '#0f3d47'
   accent: '#1b8aa3'
   accent2: '#0f3d47'
-order: 12
+order: 11
 topLevel: true
 highlight: false
 parents: []
@@ -23,7 +23,7 @@ groups:
     span: tall
     show: true
     preview: true
-    image: /work/movie-posters/g0-01.webp
+    image: /work/gmun/oppenheimer.webp
   - caption: ''
     span: normal
     show: true
