@@ -106,7 +106,7 @@ function GroupBlock({ g, f, compact, single, className = 'mb-12 last:mb-0 sm:mb-
       <div className="mb-5 flex items-baseline justify-between gap-4 border-b pb-3" style={{ borderColor: 'color-mix(in oklab, var(--ink) 18%, transparent)' }}>
         <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{g.title}</h3>
         <div className="flex items-center gap-3">
-          {g.note && <p className={g.items.some((m) => m.back) ? 'f-hint' : 'hidden max-w-md text-right text-sm opacity-70 md:block'}>{g.note}</p>}
+          {g.note && <p className={g.kind === 'swap' || g.items.some((m) => m.back) ? 'f-hint' : 'hidden max-w-md text-right text-sm opacity-70 md:block'}>{g.note}</p>}
           {g.file && (
             <a href={g.file} target="_blank" rel="noreferrer" className="f-chip shrink-0 rounded-full px-3 py-1 text-xs font-semibold hover:opacity-80">
               PDF ↓

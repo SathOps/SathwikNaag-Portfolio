@@ -3,9 +3,11 @@ import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { Group, Media } from '@/lib/content';
+import Panorama from './Panorama';
 import Piece from './Piece';
 import Reaction from './Reaction';
 import Spotlight from './Spotlight';
+import Swap from './Swap';
 import { FlipPasses, PassStack } from './Passes';
 import { useLightbox } from './Lightbox';
 import { Icon } from '@/components/ui/Icons';
@@ -24,6 +26,14 @@ export default function GroupView({ g, layout, compact = false, single = false }
       return <Reaction items={g.items} />;
     case 'spotlight':
       return <Spotlight items={g.items} />;
+    case 'swap':
+      return (
+        <div className="mx-auto w-full max-w-[520px]">
+          <Swap items={g.items} />
+        </div>
+      );
+    case 'panorama':
+      return <Panorama items={g.items} />;
     case 'passes':
       return <PassStack items={g.items} />;
     case 'flip':
@@ -42,6 +52,13 @@ export default function GroupView({ g, layout, compact = false, single = false }
       if (g.items.length && g.items.every((m) => m.video) && g.items.every((m) => m.h > m.w)) return <PhoneRow items={g.items} />;
       // two or three pieces read better side by side at one shared height
       if (g.items.length >= 2 && g.items.length <= 3 && !single) return <Row items={g.items} layout={layout} />;
+      // one tall piece on its own would fill several screens
+      if (g.items.length === 1 && g.items[0].h > g.items[0].w && !single)
+        return (
+          <div className="mx-auto w-full max-w-[520px]">
+            <Piece m={g.items[0]} list={g.items} index={0} sizes="(max-width: 768px) 92vw, 520px" />
+          </div>
+        );
       return <Masonry items={g.items} layout={layout} compact={compact} />;
   }
 }
@@ -188,7 +205,7 @@ function Carousel({ items, layout }: { items: Media[]; layout: string }) {
   const h = layout === 'sports' || layout === 'festival' ? 'h-[300px] sm:h-[440px]' : 'h-[280px] sm:h-[400px]';
   return (
     <div className="relative">
-      <div ref={track} onScroll={onScroll} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-0 sm:px-0" data-lenis-prevent-wheel>
+      <div ref={track} onScroll={onScroll} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-0 sm:px-0" data-lenis-prevent-horizontal>
         {items.map((m, i) => (
           <div key={m.src} className={`${h} shrink-0 snap-start`} style={{ aspectRatio: `${m.w} / ${m.h}` }}>
             <Piece m={m} list={items} index={i} fit="cover" sizes="(max-width: 768px) 70vw, 30vw" caption={false} className="h-full" />
