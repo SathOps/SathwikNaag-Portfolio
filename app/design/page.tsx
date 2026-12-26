@@ -1,9 +1,10 @@
 import { StoryTitle } from '@/components/design/ComicMotion';
 import type { Metadata } from 'next';
-import { getAchievements, getExperience, getProfile, getResumes, getTopFolders } from '@/lib/content';
+import { getAchievements, getExperience, getExtraFolders, getProfile, getResumes, getTopFolders } from '@/lib/content';
 import DesignNav from '@/components/design/DesignNav';
 import DesignHero from '@/components/design/DesignHero';
 import FolderSection from '@/components/design/FolderSection';
+import ExtraStrip from '@/components/design/ExtraStrip';
 import { ComicContact, ComicExperience, ComicFooter, ComicStats, IssueIndex } from '@/components/design/Extras';
 import Resumes from '@/components/ui/Resumes';
 import Reveal from '@/components/ui/Reveal';
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function DesignPage() {
-  const [p, folders, exp, ach, resumes] = await Promise.all([getProfile(), getTopFolders(), getExperience('design'), getAchievements('design'), getResumes('design')]);
+  const [p, folders, extras, exp, ach, resumes] = await Promise.all([getProfile(), getTopFolders(), getExtraFolders(), getExperience('design'), getAchievements('design'), getResumes('design')]);
   const total = folders.reduce((n, f) => n + f.count, 0);
   return (
     <main>
@@ -34,6 +35,9 @@ export default async function DesignPage() {
       <IssueIndex folders={folders} />
       {folders.map((f, i) => (
         <FolderSection key={f.slug} f={f} issue={i + 1} />
+      ))}
+      {extras.map((f) => (
+        <ExtraStrip key={f.slug} f={f} />
       ))}
       <ComicStats items={ach.slice(0, 4).map((a) => ({ slug: a.slug, title: a.title, detail: a.detail, stat: a.stat }))} />
       <ComicExperience items={exp} />

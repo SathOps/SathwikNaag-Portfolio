@@ -44,6 +44,8 @@ export type Folder = {
   palette: Palette;
   order: number;
   topLevel: boolean;
+  /** unnumbered strip after the last issue */
+  extra: boolean;
   highlight: boolean;
   parents: readonly string[];
   fullParents: readonly string[];
@@ -121,6 +123,7 @@ async function loadFolders(): Promise<Folder[]> {
         palette: entry.palette,
         order: entry.order ?? 50,
         topLevel: entry.topLevel,
+        extra: entry.extra,
         highlight: entry.highlight,
         parents: entry.parents ?? [],
         fullParents: (entry as any).fullParents ?? [],
@@ -174,6 +177,10 @@ export function getAllFolders() {
 }
 export async function getTopFolders() {
   return (await getAllFolders()).filter((f) => f.topLevel);
+}
+/** small unnumbered strips after the last issue; not counted as issues */
+export async function getExtraFolders() {
+  return (await getAllFolders()).filter((f) => f.extra && !f.topLevel);
 }
 export async function getFolder(slug: string) {
   return (await getAllFolders()).find((f) => f.slug === slug) ?? null;
@@ -280,7 +287,7 @@ export async function getChatKnowledge(world: 'design' | 'tech'): Promise<ChatDo
       });
     }
   } else {
-    for (const f of await getTopFolders()) {
+    for (const f of [...(await getTopFolders()), ...(await getExtraFolders())]) {
       auto.push({
         id: `folder-${f.slug}`,
         question: f.name,

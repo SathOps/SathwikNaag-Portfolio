@@ -1,0 +1,97 @@
+name: Bonus Pages
+kicker: One-offs
+period: 2024 – 26
+description: One-off pieces that don't need an issue of their own, including two carousels I designed as a volunteer for Communitie, a Hyderabad community built around trying new things together.
+layout: gallery
+palette:
+  bg: '#26222b'
+  ink: '#f6efe2'
+  accent: '#f2b866'
+  accent2: '#ffdca3'
+order: 40
+topLevel: false
+extra: true
+highlight: false
+parents: []
+cover: /work/bonus-pages/g0-00.webp
+groups:
+- title: "Communitie: Men's Day"
+  kind: swap
+  note: Tap to loosen the tie.
+  items:
+  - caption: "International Men's Day"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g0-00.webp
+  - caption: "Why a day for men?"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g0-01.webp
+  - caption: "I'm proud of you"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g0-02.webp
+  - caption: "You can rest"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g0-03.webp
+  - caption: "How are you, really?"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g0-04.webp
+  - caption: "Breathe"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g0-05.webp
+- title: 'Communitie: Before 2026 ends'
+  kind: panorama
+  note: Seven firsts to try in Hyderabad, drawn as one long strip.
+  items:
+  - caption: "Before 2026 ends: 7 firsts"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g1-00.webp
+  - caption: "When was the last time?"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g1-01.webp
+  - caption: "Throw your first pot"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g1-02.webp
+  - caption: "Run before the city wakes up"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g1-03.webp
+  - caption: "Be a tourist in your own city"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g1-04.webp
+  - caption: "Do improv. Badly."
+    span: normal
+    show: true
+    image: /work/bonus-pages/g1-05.webp
+  - caption: "Cook with strangers"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g1-06.webp
+  - caption: "Join a quiz night"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g1-07.webp
+  - caption: "Go somewhere alone"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g1-08.webp
+  - caption: "Screenshot this"
+    span: normal
+    show: true
+    image: /work/bonus-pages/g1-09.webp
+- title: The Batman
+  kind: grid
+  note: Fan-made movie poster.
+  items:
+  - caption: "The Batman: fan-made movie poster"
+    span: normal
+    show: true
+    image: /work/bonus-pages/batman.webp

@@ -361,6 +361,19 @@ video {
 .turn img { backface-visibility: hidden; }
 .turn-back, .turn[data-on] { transform: rotateY(180deg); }
 
+/* gallery: dark wall, a warm light on each framed piece */
+.folder[data-layout='gallery'] .f-title { font-family: var(--font-sport); font-weight: 400; text-transform: uppercase; }
+.folder[data-layout='gallery'] .f-piece { border-radius: 0; box-shadow: 0 0 0 8px #0c0b0d, 0 0 0 9px rgb(255 220 160 / 0.35), 0 40px 40px -8px #000; }
+.folder[data-layout='gallery'] figcaption { margin-top: 20px; }
+.gallery-room { position: absolute; inset: 0; background: radial-gradient(70% 520px at 50% 0, rgb(255 214 150 / 0.09), transparent 75%); }
+.gallery-room::after { content: ''; position: absolute; inset: auto 0 0; height: 74px; border-top: 5px solid #0f0d12; background: radial-gradient(60% 130% at 50% 0, rgb(255 214 150 / 0.13), transparent 70%), #17151a; }
+.lit { position: relative; }
+.lit::before { content: ''; position: absolute; z-index: -1; pointer-events: none; left: 50%; top: -260px; width: 170%; height: 900px; transform: translateX(-50%); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  background: radial-gradient(50% 60% at 50% 38%, rgb(255 214 150 / 0.42), transparent 74%); }
+@media (max-width: 1023px) { .lit::before { top: -46px; height: 420px; width: 124%; clip-path: polygon(26% 0, 74% 0, 100% 100%, 0 100%); background: radial-gradient(50% 60% at 50% 20%, rgb(255 214 150 / 0.34), transparent 76%); } }
+/* a long print gets one soft wash of light instead of a beam */
+.lit-wide::before { top: -170px; width: 100vw; height: 760px; clip-path: none; background: radial-gradient(50% 50% at 50% 50%, rgb(255 214 150 / 0.3), transparent); }
+
 /* masonry */
 .folder[data-layout='masonry'] .f-title {
   font-family: var(--font-grotesk);

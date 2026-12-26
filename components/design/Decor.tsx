@@ -23,6 +23,7 @@ export default function Decor({ layout, issue, subtle }: { layout: string; issue
   const o = subtle ? 0.5 : 1;
   return (
     <div ref={ref} aria-hidden className="pointer-events-none absolute inset-0 -z-0 overflow-hidden" style={{ opacity: o }}>
+      {layout === 'gallery' && <div className="gallery-room" />}
       {layout === 'spiderverse' && (
         <>
           <div className="sv-rain absolute inset-0" />
