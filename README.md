@@ -148,7 +148,7 @@ Best photo: front-facing, shoulders visible, plain background, even light. The b
 | Flipbook | brochures, magazines, decks (pages turn as spreads) |
 | Marquee | stories, stickers (auto-scrolling strip) |
 | Compare | drafts → final (the **last** piece is the final; drag to compare) |
-| Stack | ID cards, invites (fanned; lanyards in the *Lanyard* theme) |
+| Stack | ID cards, invites (fanned; lanyards in the *Lanyard* theme). A card with a *back* turns over on a click. Add a very long, thin image and it becomes the lanyard: the strap of every card, plus a moving ribbon below. |
 | Row | a few pieces on one line at the same height (used for 2-piece groups automatically) |
 | Poster line | pieces pegged to a sagging string of festival lights; a *Tall* piece hangs in the middle (Pramana's preview). |
 | Process | design → print → in hand. Write captions as `Step: detail` (e.g. `Print file: back artwork`); pieces with the same step name sit together in one numbered step. |
@@ -211,5 +211,5 @@ scripts/                        ← add-brand, add-pdf, add-resume, optimize, sn
 
 ## Privacy notes
 - Other people's faces are kept out of the short previews on /design (pieces with *Show in the short preview* unticked); the full folder pages show everything.
-- ID cards: personal emails and roll numbers are blurred.
+- ID cards: personal emails, phone numbers and roll numbers are blurred.
 - Team thank-you notes: the letter text is blurred.
