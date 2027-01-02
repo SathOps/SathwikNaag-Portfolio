@@ -78,6 +78,7 @@ components/
   groups/Passes.tsx       PassStack (click to spread, tap to turn) and FlipPasses (front + sideways back, turns on hover or tap)
   design/ClapLogo.tsx, HallCurtain.tsx   'reel' theme (SyndiReel): clapperboard logo as the title, velvet curtain; HallSeats.tsx + hallScene.ts draw the 3D auditorium rows at the foot (three.js, loaded when near). If the first group is a Reaction, header + video fill the first screen (.reel-open)
   groups/Billboards.tsx   video edits on billboards + the player that opens from a board; confetti background in design/Confetti.tsx, locked videos via lib/lockedVideo.ts
+  groups/Stories.tsx      animated slides played one by one, centre stage (GITAM Sports Wrapped)
   groups/Panorama.tsx     carousel drawn as one artwork, slides joined edge to edge
   groups/Swap.tsx         slides that change in place on a tap or swipe
   groups/Piece.tsx        one image/video tile → lightbox
