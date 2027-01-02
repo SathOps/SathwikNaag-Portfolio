@@ -11,6 +11,10 @@ export type Media = {
   w: number;
   h: number;
   video?: string | null;
+  /** billboards: a short silent loop shown on the board */
+  teaser?: string | null;
+  /** billboards: technical details, shown in the player */
+  specs?: { label: string; value: string }[];
   /** spotlight groups: the poster's movement */
   effect?: string;
   /** passes groups: the other side, stored the right way up */
@@ -101,6 +105,8 @@ async function loadFolders(): Promise<Folder[]> {
           if (!it.show || !it.image) continue;
           const m = await media(it.image, {
             video: it.video || null,
+            teaser: it.teaser || null,
+            ...(it.specs?.length ? { specs: it.specs.map((s) => ({ label: s.label, value: s.value })) } : {}),
             effect: it.effect,
             ...(it.back ? { back: await media(it.back, { caption: `${it.caption.split(':')[0]}, back` }) } : {}),
             caption: it.caption,

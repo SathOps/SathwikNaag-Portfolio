@@ -126,6 +126,7 @@ export default config({
             { label: 'Cinema (dark, spotlight)', value: 'cinema' },
             { label: 'Lanyard (ID cards)', value: 'lanyard' },
             { label: 'Masonry (clean)', value: 'masonry' },
+            { label: 'Premiere (gold confetti drifting on deep blue, for billboards)', value: 'premiere' },
             { label: 'Gallery (dark wall, a light on each piece)', value: 'gallery' },
             { label: 'Multiverse (UI/UX: neon city, glitch print)', value: 'spiderverse' },
             { label: 'Reel (cinema hall: velvet curtain, seats)', value: 'reel' },
@@ -201,6 +202,7 @@ export default config({
                 { label: 'Reaction (the crowd plays first, then the clean edit)', value: 'reaction' },
                 { label: 'Spotlight (big posters; set each piece\'s effect)', value: 'spotlight' },
                 { label: 'Passes (a stack that spreads out on click)', value: 'passes' },
+                { label: 'Billboards (video edits on lit screens; the group title is the neon tag)', value: 'billboards' },
                 { label: 'Panorama (carousel drawn as one artwork: slides join edge to edge)', value: 'panorama' },
                 { label: 'Slides in place (same frame, a tap changes the slide)', value: 'swap' },
                 { label: 'Flip passes (pairs of front + sideways back)', value: 'flip' },
@@ -222,6 +224,12 @@ export default config({
               fields.object({
                 image: fields.image({ label: 'Image (or video poster)', directory: 'public/work', publicPath: '/work/' }),
                 video: fields.file({ label: 'Video (mp4, or a locked .bin; optional)', directory: 'public/work', publicPath: '/work/' }),
+                teaser: fields.file({ label: 'Billboards only: short silent loop (mp4, or a locked .bin)', description: 'About 10 seconds, no sound, under 600 KB. The full video plays when the board is tapped.', directory: 'public/work', publicPath: '/work/' }),
+                specs: fields.array(fields.object({ label: fields.text({ label: 'Label (Ratio, Resolution, Sound…)' }), value: fields.text({ label: 'Value' }) }), {
+                  label: 'Billboards only: technical specs',
+                  description: 'Shown under the video when a board is opened',
+                  itemLabel: (p) => `${p.fields.label.value}: ${p.fields.value.value}`,
+                }),
                 back: fields.image({ label: 'Passes and Stack only: the back (the right way up)', directory: 'public/work', publicPath: '/work/' }),
                 effect: fields.select({
                   label: 'Spotlight only: movement',
