@@ -45,7 +45,7 @@ groups:
     previewOnly: true
     image: /work/gitam-sports/g3-00.webp
 - title: GITAM Sports Wrapped ’26
-  kind: carousel
+  kind: stories
   note: The year in sport as ten animated slides.
   items:
   - caption: "2026 Wrapped"
@@ -222,6 +222,11 @@ groups:
   kind: grid
   note: ''
   items:
+  - caption: 'Badminton SIG: Team Court Clash'
+    span: normal
+    show: true
+    image: /work/gitam-sports/g15-00.webp
+    preview: false
   - caption: Pickleball courts inauguration
     span: normal
     show: true
