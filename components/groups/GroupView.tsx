@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { Group, Media } from '@/lib/content';
+import Billboards from './Billboards';
 import Panorama from './Panorama';
 import Piece from './Piece';
 import Reaction from './Reaction';
@@ -32,6 +33,8 @@ export default function GroupView({ g, layout, compact = false, single = false }
           <Swap items={g.items} />
         </div>
       );
+    case 'billboards':
+      return <Billboards groups={[g]} />;
     case 'panorama':
       return <Panorama items={g.items} />;
     case 'passes':

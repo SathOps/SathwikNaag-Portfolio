@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Folder } from '@/lib/content';
 import GroupView from '@/components/groups/GroupView';
+import Billboards from '@/components/groups/Billboards';
 import Decor from './Decor';
 import Reveal from '@/components/ui/Reveal';
 import UXIssue from './UXIssue';
@@ -177,7 +178,9 @@ export default function FolderSection({ f, issue, mode = 'inline' }: { f: Folder
   const hidden = Math.max(0, fullGroups(f).length - (f.previewMerge || f.fullSkipsPreview ? 0 : all.length));
   // the cinema theme opens on its film: header and video share the first screen
   const opener = f.layout === 'reel' && all[0]?.kind === 'reaction' ? all[0] : null;
-  const groups = opener ? all.slice(1) : all;
+  // the premiere theme puts all its billboard groups together at the foot of the section
+  const boards = f.layout === 'premiere' ? all.filter((g) => g.kind === 'billboards') : [];
+  const groups = opener ? all.slice(1) : all.filter((g) => !boards.includes(g));
   const expandChildren = full || f.groups.length === 0 || f.highlight;
   const kids = full ? f.fullChildren : f.children;
   return (
@@ -251,6 +254,8 @@ export default function FolderSection({ f, issue, mode = 'inline' }: { f: Folder
             </Link>
           </div>
         )}
+
+        {boards.length > 0 && <Billboards groups={boards} />}
       </div>
       {f.layout === 'reel' && <HallCurtain />}
     </section>
