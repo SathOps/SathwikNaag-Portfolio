@@ -1,0 +1,124 @@
+name: Video Edits
+kicker: AI-native & hand-cut
+role: Freelancing
+period: '2026'
+description: "Edits about the films and music I love: two for Prasads Multiplex, a hype cut for GMUN's Oppenheimer screening, and two that look back at 2026."
+layout: premiere
+palette:
+  bg: '#080c2c'
+  ink: '#f4f1ff'
+  accent: '#6fe3ff'
+  accent2: '#ffc861'
+order: 12
+topLevel: true
+highlight: false
+parents: []
+cover: /work/video-edits/cover.webp
+groups:
+- title: AI-native
+  kind: billboards
+  note: ''
+  items:
+  - caption: 'Avengers edit for Prasads: The Prasads globe fills up with Avengers, one pane at a time, then goes back to its own colours.'
+    span: wide
+    show: true
+    image: /work/video-edits/avengers.webp
+    video: /work/video-edits/avengers.bin
+    teaser: /work/video-edits/avengers-loop.bin
+    specs:
+    - label: Ratio
+      value: 'Flat (1.85:1)'
+    - label: Resolution
+      value: '4K'
+    - label: Cinema format
+      value: 'DCP'
+    - label: Codec
+      value: 'ProRes'
+    - label: Sound
+      value: '5.1 mix'
+    - label: Frame rate
+      value: '30 fps'
+    - label: Length
+      value: '20 sec'
+  - caption: 'Avengers edit (Doom version) for Prasads: The heroes take over the globe pane by pane, then Doom turns it green.'
+    span: wide
+    show: true
+    image: /work/video-edits/doom.webp
+    video: /work/syndireel/doomsday-edit.bin
+    teaser: /work/video-edits/doom-loop.bin
+    specs:
+    - label: Ratio
+      value: 'Flat (1.85:1)'
+    - label: Resolution
+      value: '4K'
+    - label: Cinema format
+      value: 'DCP'
+    - label: Codec
+      value: 'ProRes'
+    - label: Sound
+      value: '5.1 mix'
+    - label: Frame rate
+      value: '30 fps'
+    - label: Length
+      value: '20 sec'
+  - caption: 'Olivia Rodrigo fan edit: A thank-you to Olivia Rodrigo for saving 2026.'
+    span: wide
+    show: true
+    image: /work/video-edits/olivia.webp
+    video: /work/video-edits/olivia.bin
+    teaser: /work/video-edits/olivia-loop.bin
+    specs:
+    - label: Ratio
+      value: '4:3'
+    - label: Resolution
+      value: '4K (2880 × 2160)'
+    - label: Codec
+      value: 'H.264'
+    - label: Sound
+      value: 'Stereo'
+    - label: Frame rate
+      value: '23.976 fps'
+    - label: Length
+      value: '38 sec'
+  - caption: '2026 recap with movie titles: A year of films told through their title cards.'
+    span: tall
+    show: true
+    image: /work/video-edits/cinema.webp
+    video: /work/video-edits/cinema.bin
+    teaser: /work/video-edits/cinema-loop.bin
+    specs:
+    - label: Ratio
+      value: '9:16 (vertical)'
+    - label: Resolution
+      value: '1080 × 1920'
+    - label: Codec
+      value: 'H.264'
+    - label: Sound
+      value: 'Stereo'
+    - label: Frame rate
+      value: '30 fps'
+    - label: Length
+      value: '25 sec'
+- title: Hand-cut
+  kind: billboards
+  note: ''
+  items:
+  - caption: "Oppenheimer hype cut: Made to fill the hall for GMUN's Oppenheimer screening."
+    span: wide
+    show: true
+    image: /work/video-edits/oppenheimer.webp
+    video: /work/video-edits/oppenheimer.bin
+    teaser: /work/video-edits/oppenheimer-loop.bin
+    specs:
+    - label: Ratio
+      value: '16:9'
+    - label: Resolution
+      value: '1920 × 1080'
+    - label: Codec
+      value: 'H.264'
+    - label: Sound
+      value: 'Stereo'
+    - label: Frame rate
+      value: '30 fps'
+    - label: Length
+      value: '1 min 25 sec'
