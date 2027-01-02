@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Media } from '@/lib/content';
-import { scramble } from '@/lib/scramble.mjs';
+import { videoUrl } from '@/lib/lockedVideo';
 
 const split = (c: string) => {
   const i = c.indexOf(':');
@@ -44,16 +44,10 @@ export default function Reaction({ items }: { items: Media[] }) {
     const src = edit?.video;
     if (!src) return Promise.resolve();
     loading.current ??= (async () => {
-      if (!src.endsWith('.bin')) {
-        if (ev.current) ev.current.src = src;
-        return;
-      }
-      const r = await fetch(src);
-      if (!r.ok) throw new Error(String(r.status));
-      const bytes = scramble(new Uint8Array(await r.arrayBuffer()));
+      const url = await videoUrl(src);
       if (!ev.current) return;
-      blob.current = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'video/mp4' }));
-      ev.current.src = blob.current;
+      if (url.startsWith('blob:')) blob.current = url;
+      ev.current.src = url;
     })().catch((e) => {
       loading.current = null;
       throw e;
