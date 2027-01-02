@@ -203,6 +203,7 @@ export default config({
                 { label: 'Spotlight (big posters; set each piece\'s effect)', value: 'spotlight' },
                 { label: 'Passes (a stack that spreads out on click)', value: 'passes' },
                 { label: 'Billboards (video edits on lit screens; the group title is the neon tag)', value: 'billboards' },
+                { label: 'Stories (animated slides played one by one, centre stage)', value: 'stories' },
                 { label: 'Panorama (carousel drawn as one artwork: slides join edge to edge)', value: 'panorama' },
                 { label: 'Slides in place (same frame, a tap changes the slide)', value: 'swap' },
                 { label: 'Flip passes (pairs of front + sideways back)', value: 'flip' },
