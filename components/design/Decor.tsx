@@ -1,4 +1,5 @@
 'use client';
+import Confetti from './Confetti';
 import { useEffect, useRef } from 'react';
 import HallSeats from './HallSeats';
 
@@ -23,6 +24,11 @@ export default function Decor({ layout, issue, subtle }: { layout: string; issue
   const o = subtle ? 0.5 : 1;
   return (
     <div ref={ref} aria-hidden className="pointer-events-none absolute inset-0 -z-0 overflow-hidden" style={{ opacity: o }}>
+      {layout === 'premiere' && (
+        <div className="premiere">
+          <Confetti />
+        </div>
+      )}
       {layout === 'gallery' && <div className="gallery-room" />}
       {layout === 'spiderverse' && (
         <>
