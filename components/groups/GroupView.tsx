@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { Group, Media } from '@/lib/content';
 import Billboards from './Billboards';
 import Panorama from './Panorama';
+import Stories from './Stories';
 import Piece from './Piece';
 import Reaction from './Reaction';
 import Spotlight from './Spotlight';
@@ -35,6 +36,8 @@ export default function GroupView({ g, layout, compact = false, single = false }
       );
     case 'billboards':
       return <Billboards groups={[g]} />;
+    case 'stories':
+      return <Stories items={g.items} />;
     case 'panorama':
       return <Panorama items={g.items} />;
     case 'passes':
