@@ -1140,3 +1140,38 @@ video {
 @media (prefers-reduced-motion: reduce) {
   .bb[data-lit] :is(.bb-face > *, .bb-halo), .bb-player::backdrop { animation: none; }
 }
+
+/* ---------- stories: animated slides played one by one (GITAM Sports Wrapped) ---------- */
+.st { --w: min(74vw, 496px, calc((100svh - 330px) * 0.8)); --gap: clamp(14px, 2vw, 30px); }
+@media (max-height: 760px) { .st { --w: min(74vw, 344px); } }
+.st-stage { --pull: 0px; position: relative; height: calc(var(--w) * 1.25); margin-inline: calc(50% - 50vw); touch-action: pan-y; cursor: grab; user-select: none; }
+.st-stage[data-drag] { cursor: grabbing; }
+.st-glow { position: absolute; z-index: -1; inset: -110px 0 -90px; pointer-events: none; -webkit-mask: radial-gradient(closest-side, #000 20%, transparent); mask: radial-gradient(closest-side, #000 20%, transparent); }
+.st-glow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(44px) saturate(1.5) brightness(1.35); opacity: 0; transition: opacity 0.9s; }
+.st-glow img[data-on] { opacity: 0.8; }
+/* centre slide full size, one beside it at 80%, the next at 64% */
+.st-slide { --z: 1; --x: 0px; position: absolute; top: 0; left: 50%; width: var(--w); height: 100%; margin-left: calc(var(--w) / -2); transform: translateX(calc(var(--x) * var(--s) + var(--pull))) scale(var(--z)); transition: transform 0.75s var(--ease-out), opacity 0.5s; }
+.st-stage[data-drag] .st-slide { transition-duration: 0s; }
+.st-slide[data-side='1'] { --z: 0.8; --x: calc(var(--w) * 0.9 + var(--gap)); }
+.st-slide[data-side='2'] { --z: 0.64; --x: calc(var(--w) * 1.62 + var(--gap) * 2); }
+.st-slide[data-far] { --z: 0.5; --x: calc(var(--w) * 2.2 + var(--gap) * 3); opacity: 0; pointer-events: none; }
+.st-face { position: absolute; inset: 0; overflow: hidden; background: #141414; }
+.st-face :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.st-face video { opacity: 0; transition: opacity 0.35s; }
+.st-slide[data-on] .st-face video { opacity: 1; }
+.st-face::after { content: ''; position: absolute; inset: 0; background: #06140f; opacity: 0; transition: opacity 0.5s; }
+.st-slide[data-side='1'] .st-face::after { opacity: 0.45; }
+.st-slide[data-side='2'] .st-face::after { opacity: 0.68; }
+.st-slide[data-side]:hover .st-face::after { opacity: 0.2; }
+.st-slide:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.st-bars { position: relative; display: flex; gap: 6px; margin-top: 22px; }
+.st-bars button { flex: 1; padding: 11px 0; }
+.st-bars i { display: block; height: 4px; overflow: hidden; border-radius: 9px; background: color-mix(in oklab, var(--ink) 24%, transparent); transition: background-color 0.3s; }
+.st-bars button:hover i { background: color-mix(in oklab, var(--ink) 50%, transparent); }
+.st-bars [data-done] i { background: var(--ink); }
+.st-bars span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform: scaleX(0); transform-origin: 0 0; }
+.st-foot { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 8px; }
+.st-foot p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.st-foot b { font-size: 19px; line-height: 1.25; }
+.st-foot p span { font-size: 15px; opacity: 0.75; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .st-slide, .st-glow img, .st-face::after { transition: none; } }
